@@ -1,0 +1,57 @@
+name: Continuous Integration
+
+on:
+  pull_request:
+    branches:
+      - main
+
+env:
+  ARTIFACTORY_KEY: ${{secrets.ARTIFACTORY_NPM_KEY}}
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install dependencies with pnpm
+        uses: redislabsdev/github-actions-shared/actions/install-with-pnpm@main
+      - name: Check linting
+        run: pnpm lint
+
+  format-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install dependencies with pnpm
+        uses: redislabsdev/github-actions-shared/actions/install-with-pnpm@main
+      - name: Check formatting
+        run: pnpm format:check
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install dependencies with pnpm
+        uses: redislabsdev/github-actions-shared/actions/install-with-pnpm@main
+      - name: Run tests
+        run: pnpm test
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install dependencies with pnpm
+        uses: redislabsdev/github-actions-shared/actions/install-with-pnpm@main
+      - name: Build
+        run: pnpm build
+
+  check-version-bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+      - name: Check version bump
+        uses: redislabsdev/github-actions-shared/actions/node-version-bump@main
+        with:
+          target-branch: origin/$GITHUB_BASE_REF

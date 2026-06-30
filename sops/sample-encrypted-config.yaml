@@ -1,0 +1,25 @@
+password: ENC[AES256_GCM,data:Y4lIWyljSMmugzTF/A==,iv:QN7xkb1eE7LAi1c+ZKgymqE9qW0LAdBVuCD1F9BK9vA=,tag:cXiOjF77svP/B9L3cToj7Q==,type:str]
+api_key: ENC[AES256_GCM,data:aBpIX0ypzHgi8NGW,iv:yKH7gE652E/UWN36bevBQEe74XqQjHtKDP7Yof9olnk=,tag:iLhGWHG5YfLVrdU3UKMVnA==,type:str]
+sops:
+    kms: []
+    gcp_kms: []
+    azure_kv: []
+    hc_vault: []
+    age: []
+    lastmodified: "2023-02-06T13:24:16Z"
+    mac: ENC[AES256_GCM,data:ZNioHBgKtZbhO3T2di0enrSUCjlDpOnJE7JK19552uH5Ca75xv/0PQuOe+6B4utnrslw0DsPF9R3CWBp0HGvd7ASjx0yX/rSlzaJWRNam8YaW/xDyx+KHhN+HhVO2A0aqaH/gQuopJV0LXXgupISbeek9ayBfCDdjqpCoubq2po=,iv:dCF65nvnO/vLVk10C1LKkOUD51rpQZGgr3VxwtBbBMY=,tag:vxb7CmBhGcisx4hsa6mIkw==,type:str]
+    pgp:
+        - created_at: "2023-02-06T13:23:49Z"
+          enc: |
+            -----BEGIN PGP MESSAGE-----
+
+            hF4DkQFqJjr3+NgSAQdA4al4tLSmcCkxgZCdZdmU+yM7FIjfGP4puDQyGEYD5V8w
+            Y3V4pYggwCbrcAFoD1L+pyzZJCTPRX9t9KIIU5oKeVOzyg2kJaVvbOGiWNVoyLeG
+            1GgBCQIQPI/MWLQv2ktOwTut7tiWinj4r0zm/InDs0XC6cAjbsY/dRR1+c+QCB4H
+            hj4Swcph0QEzbSaHmDcf9XfC8Za4cujS+bycUrS69xMv1QqoEOToN1WS3bAqq9Y8
+            2taMkwVQgIAZRQ==
+            =WkS5
+            -----END PGP MESSAGE-----
+          fp: 485364E2DAD5B08294014CCAFE818C9385DFDA92
+    unencrypted_suffix: _unencrypted
+    version: 3.7.3

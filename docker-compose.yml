@@ -1,0 +1,13 @@
+services:
+  redis:
+    image: redis/redis-stack:6.2.6-v2
+    environment:
+      - REDIS_ARGS=--save 15 1 # config used to persist volume data
+    ports:
+      - "6379:6379"
+      - "8001:8001"
+    volumes:
+      - "db_data:/data"
+
+volumes:
+  db_data:

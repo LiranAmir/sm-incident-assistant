@@ -1,0 +1,4 @@
+creation_rules:
+        # upon creation of a file that matches the pattern *.yaml,
+        - path_regex: \.yaml$
+          pgp: '485364E2DAD5B08294014CCAFE818C9385DFDA92'

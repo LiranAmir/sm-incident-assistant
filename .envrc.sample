@@ -1,0 +1,8 @@
+export NODE_ENV=development
+export ARTIFACTORY_KEY=
+export PORT=8081
+export LOG_LEVEL=debug
+export REDIS_HOST=localhost
+export REDIS_PORT=6379
+export REDIS_USER=
+export REDIS_PASS=

@@ -1,0 +1,44 @@
+name: Build and Push Docker Image
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  ARTIFACTORY_KEY: ${{secrets.ARTIFACTORY_NPM_KEY}}
+  IMAGE_NAME: cloud-nodejs-seed
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 7.20.0
+
+      - name: Get version from package.json
+        run: |
+          echo "Getting package.json version: $(pnpm pkg get version | xargs echo)"
+          export VERSION=$(pnpm pkg get version | xargs echo)
+          echo "VERSION=${VERSION}" >> $GITHUB_ENV
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Login to the artifactory
+        uses: docker/login-action@v2
+        with:
+          registry: artifactory.dev.redislabs.com/artifactory
+          username: ${{ secrets.ARTIFACTORY_PUSH_USERNAME }}
+          password: ${{ secrets.ARTIFACTORY_PUSH_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v4
+        with:
+          push: true
+          tags: "artifactory.dev.redislabs.com/cloud-docker-dev/${{ env.IMAGE_NAME }}:${{ env.VERSION }}"
+          secrets: |
+            "ARTIFACTORY_KEY=${{ secrets.ARTIFACTORY_READ_TOKEN }}"
